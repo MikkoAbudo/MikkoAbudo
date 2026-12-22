@@ -4,7 +4,6 @@
 from __future__ import annotations
 
 import html
-import json
 import time
 from itertools import groupby
 from pathlib import Path
@@ -13,7 +12,6 @@ ROOT = Path(__file__).resolve().parents[1]
 BOOT = int((ROOT / ".profile" / "boot_epoch").read_text().strip())
 BLOCK = (ROOT / ".profile" / "fastfetch_block.txt").read_text()
 PORTRAIT = (ROOT / ".profile" / "klee.txt").read_text().splitlines()
-PALETTES = json.loads((ROOT / ".profile" / "klee-palette.json").read_text())
 
 THEMES = {
     "light": {
@@ -24,6 +22,14 @@ THEMES = {
         "blue": "#0969da",
         "cyan": "#0550ae",
         "red": "#cf222e",
+        "klee": {
+            "r": "#e93936",
+            "w": "#ffd99a",
+            "b": "#472331",
+            "y": "#ffba44",
+            "s": "#ffe2c7",
+            "p": "#ff857b",
+        },
     },
     "dark": {
         "bg": "#0d1117",
@@ -33,6 +39,14 @@ THEMES = {
         "blue": "#58a6ff",
         "cyan": "#79c0ff",
         "red": "#f85149",
+        "klee": {
+            "r": "#ff5047",
+            "w": "#fff7dd",
+            "b": "#683344",
+            "y": "#ffcc65",
+            "s": "#ffebd2",
+            "p": "#ff8b80",
+        },
     },
 }
 
@@ -82,26 +96,23 @@ def prompt_lines(theme: dict, command: str, y: float, show_cursor: bool = False)
     return t1 + "\n  " + t2
 
 
-def render_portrait(mode: str) -> str:
-    """Draw the portrait on a denser grid than the shell text."""
-    palette = PALETTES[mode]
-    rows = []
-    for index, line in enumerate(PORTRAIT):
-        spans = []
+def render_portrait(theme: dict) -> str:
+    """Place runs of terminal blocks on a square grid so font widths cannot shift the face."""
+    size = 17
+    palette = theme["klee"]
+    blocks = []
+    for row, line in enumerate(PORTRAIT):
+        x = 52
         for symbol, run in groupby(line):
             count = len(list(run))
-            if symbol == " ":
-                spans.append(" " * count)
-                continue
-            glyph, color = palette[symbol]
-            spans.append(f'<tspan color="{color}">{html.escape(glyph) * count}</tspan>')
-        # Keep columns aligned even if the browser substitutes a different monospace font.
-        rows.append(
-            f'<text x="12" y="{63 + index * 6}" class="klee" '
-            f'textLength="{len(line) * 3.6:.1f}" lengthAdjust="spacingAndGlyphs">'
-            f"{''.join(spans)}</text>"
-        )
-    return "\n  ".join(rows)
+            width = count * size
+            if symbol != " ":
+                blocks.append(
+                    f'<text x="{x}" y="{119 + row * size}" fill="{palette[symbol]}" '
+                    f'textLength="{width}" lengthAdjust="spacingAndGlyphs">{"█" * count}</text>'
+                )
+            x += width
+    return f'<g class="klee" font-size="{size}">' + "".join(blocks) + "</g>"
 
 
 def colorize_fastfetch_line(line: str, theme: dict) -> str:
@@ -131,7 +142,7 @@ def render_shell(mode: str, uptime: str) -> tuple[str, int]:
     parts.append(prompt_lines(theme, "fastfetch", y))
     y += 18 * 2 + 6
 
-    parts.append(render_portrait(mode))
+    parts.append(render_portrait(theme))
     for line in fetch_lines:
         content = colorize_fastfetch_line(line, theme)
         parts.append(f'<text x="362" y="{y:.1f}" class="mono">{content}</text>')
@@ -161,11 +172,11 @@ def render_svg(mode: str, uptime: str) -> str:
     width = 920
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">MikkoAbudo shell profile ({mode})</title>
-  <desc id="desc">A color ASCII portrait of Klee from Genshin Impact beside a Debian shell profile.</desc>
+  <desc id="desc">A tiny Klee in terminal block art beside a Debian shell profile.</desc>
   <style>
     .body {{ font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; font-size: 14px; font-variant-ligatures: none; }}
     .mono {{ font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; font-variant-ligatures: none; white-space: pre; }}
-    .klee {{ font: bold 6px "Liberation Mono", Consolas, monospace; white-space: pre; text-rendering: geometricPrecision; font-variant-ligatures: none; fill: currentColor; stroke: currentColor; stroke-width: 0.46px; }}
+    .klee {{ font-family: "Liberation Mono", Consolas, monospace; text-rendering: geometricPrecision; }}
     .cursor {{ animation: blink 1.1s step-end infinite; }}
     @keyframes blink {{ 50% {{ opacity: 0; }} }}
     @media (prefers-reduced-motion: reduce) {{ .cursor {{ animation: none; }} }}
