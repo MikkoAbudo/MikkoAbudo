@@ -1,14 +1,29 @@
-             ww
-    rrrrrrr ww
-  rrrrrrrwrwr
-  rrrrrrrrwrr
-  rrrrrrrwrwr
-   bbbbbbbbb
-  yyysyyysyyy
-  yssbsssbssy
- sypsbsssbspys
-  ysssspssssy
- yyyrwwwwwryyy
- yyrrrwwwrrryy
-   srrrrrrrs
-     b   b
+                wwww
+            w  wwww
+           ww wwwrrrrr
+           bbbbbrrrrrrrr
+          bbwbbwbrrrrrrrrr
+         rbbbwbbbrrrrrrrrrr
+        rrrbwbbwbrrrrrryyryyr
+       rrrrrbbbbrrrrrrryyryyrr
+       rrrrryyyyyybbbbrrrrrrrr
+      rrryyyyyyyyyybbbbyyryyrrr
+   w  ryyyyyyyyyyyyybbbyyryyrrrr
+    wwyyyyywwwwwyyyyyybbbbbrrrrr
+    wwwyywwwwwwwwyyyyyyyyyrrrrrr
+   yyyyybbbbwwwwwwyywyyyyyyrrrrrr
+ yyyyyywwrrbbwwwwwwwwwyyyyyrrrrrr
+yyyyyywwwwwwwwwwwwwwwyyyyyyyrrrrr
+yy yyywppwwwwwwbbbwwwyyyyyyyyrrrr y
+   yyywwwwwwwwwwrrbbyyyyyyyyyyrr yy
+  yyyywwwwbbwwwwwwwbyyyyyyyrryyyyy
+  yyy  wwwwwwwwwppyyyyyyyyrrrrrrr
+       rwwwwwwwwwwyyyyyyyyrrrrrr
+    rrrbrwwwwwwwwyyyyyyyyrrrrrr
+  rrrrwwrbwwwwwyyyyyyyyyrrrrrr
+ rrrrwwwwrrryyyyyyyyywwrrrrrr
+rrrrrbbbrrrrryyyyyyywwwrrrr
+rrrrrrrrrrryyyyyyyyy ww
+rrrrrrrrrrryyyy yyyy  w
+rrrrrrrrrrrrr  yyyy
+rrrrrrrrrrrr    yyy

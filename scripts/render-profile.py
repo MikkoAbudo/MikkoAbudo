@@ -23,12 +23,11 @@ THEMES = {
         "cyan": "#0550ae",
         "red": "#cf222e",
         "klee": {
-            "r": "#e93936",
-            "w": "#ffd99a",
-            "b": "#472331",
-            "y": "#ffba44",
-            "s": "#ffe2c7",
-            "p": "#ff857b",
+            "r": "#cd807b",
+            "w": "#f6e1cf",
+            "b": "#896c70",
+            "y": "#e0b685",
+            "p": "#e59f94",
         },
     },
     "dark": {
@@ -40,12 +39,11 @@ THEMES = {
         "cyan": "#79c0ff",
         "red": "#f85149",
         "klee": {
-            "r": "#ff5047",
-            "w": "#fff7dd",
-            "b": "#683344",
-            "y": "#ffcc65",
-            "s": "#ffebd2",
-            "p": "#ff8b80",
+            "r": "#b36868",
+            "w": "#cfb7a3",
+            "b": "#563944",
+            "y": "#b69671",
+            "p": "#d78b83",
         },
     },
 }
@@ -98,17 +96,17 @@ def prompt_lines(theme: dict, command: str, y: float, show_cursor: bool = False)
 
 def render_portrait(theme: dict) -> str:
     """Place runs of terminal blocks on a square grid so font widths cannot shift the face."""
-    size = 17
+    size = 8
     palette = theme["klee"]
     blocks = []
     for row, line in enumerate(PORTRAIT):
-        x = 52
+        x = 40
         for symbol, run in groupby(line):
             count = len(list(run))
             width = count * size
             if symbol != " ":
                 blocks.append(
-                    f'<text x="{x}" y="{119 + row * size}" fill="{palette[symbol]}" '
+                    f'<text x="{x}" y="{117 + row * size}" fill="{palette[symbol]}" '
                     f'textLength="{width}" lengthAdjust="spacingAndGlyphs">{"█" * count}</text>'
                 )
             x += width
