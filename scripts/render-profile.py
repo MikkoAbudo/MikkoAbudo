@@ -1,14 +1,19 @@
 #!/usr/bin/env python3
 """Render shell-style profile SVGs with a blinking block cursor (snowf14k3-style)."""
+
 from __future__ import annotations
 
 import html
+import json
 import time
+from itertools import groupby
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BOOT = int((ROOT / ".profile" / "boot_epoch").read_text().strip())
 BLOCK = (ROOT / ".profile" / "fastfetch_block.txt").read_text()
+PORTRAIT = (ROOT / ".profile" / "klee.txt").read_text().splitlines()
+PALETTES = json.loads((ROOT / ".profile" / "klee-palette.json").read_text())
 
 THEMES = {
     "light": {
@@ -19,7 +24,6 @@ THEMES = {
         "blue": "#0969da",
         "cyan": "#0550ae",
         "red": "#cf222e",
-        "arch": "#0969da",
     },
     "dark": {
         "bg": "#0d1117",
@@ -29,14 +33,12 @@ THEMES = {
         "blue": "#58a6ff",
         "cyan": "#79c0ff",
         "red": "#f85149",
-        "arch": "#58a6ff",
     },
 }
 
 
 def format_uptime(seconds: int) -> str:
-    if seconds < 0:
-        seconds = 0
+    seconds = max(seconds, 0)
     days, rem = divmod(seconds, 86400)
     hours, rem = divmod(rem, 3600)
     mins = rem // 60
@@ -80,55 +82,48 @@ def prompt_lines(theme: dict, command: str, y: float, show_cursor: bool = False)
     return t1 + "\n  " + t2
 
 
-def colorize_fastfetch_line(line: str, theme: dict) -> str:
-    """Arch logo in blue-ish; keys muted separation kept as plain monospace."""
-    # Split logo (first 35 chars padded area) from info — logo width is 35 in template
-    # Detect by looking for double-space gap near Arch art end, or fixed cut.
-    # Our logo block is left-justified to max logo width; find "  " after logo region.
-    # Safer: logo is always the Arch art; info starts around column where Title starts.
-    # Use: if line has "  " and right side looks like key:value or title
-    esc = html.escape(line)
-    # Highlight Arch art with arch color for whole line left portion when it's mostly art
-    # Simple approach: entire preformatted line in text color; logo columns in arch color
-    # Find split at two spaces followed by non-space that looks like info
-    import re
+def render_portrait(mode: str) -> str:
+    """Draw the portrait on a denser grid than the shell text."""
+    palette = PALETTES[mode]
+    rows = []
+    for index, line in enumerate(PORTRAIT):
+        spans = []
+        for symbol, run in groupby(line):
+            count = len(list(run))
+            if symbol == " ":
+                spans.append(" " * count)
+                continue
+            glyph, color = palette[symbol]
+            spans.append(f'<tspan color="{color}">{html.escape(glyph) * count}</tspan>')
+        # Keep columns aligned even if the browser substitutes a different monospace font.
+        rows.append(
+            f'<text x="12" y="{63 + index * 6}" class="klee" '
+            f'textLength="{len(line) * 3.6:.1f}" lengthAdjust="spacingAndGlyphs">'
+            f"{''.join(spans)}</text>"
+        )
+    return "\n  ".join(rows)
 
-    m = re.match(r"^(.*?)(  )(\S.*)?$", line)
-    if not m or m.group(3) is None:
-        return f'<tspan fill="{theme["arch"]}">{esc}</tspan>'
-    left, mid, right = m.group(1), m.group(2), m.group(3)
-    # Color key:value
-    if ": " in right:
-        key, val = right.split(": ", 1)
-        right_xml = (
+
+def colorize_fastfetch_line(line: str, theme: dict) -> str:
+    key, separator, value = line.partition(": ")
+    if separator:
+        return (
             f'<tspan fill="{theme["text"]}">{html.escape(key)}: </tspan>'
-            f'<tspan fill="{theme["muted"]}">{html.escape(val)}</tspan>'
+            f'<tspan fill="{theme["muted"]}">{html.escape(value)}</tspan>'
         )
-    elif right.startswith("---"):
-        right_xml = f'<tspan fill="{theme["muted"]}">{html.escape(right)}</tspan>'
-    elif "@" in right and " " not in right.strip():
-        # title user@host
-        u, _, h = right.partition("@")
-        right_xml = (
-            f'<tspan fill="{theme["green"]}">{html.escape(u)}</tspan>'
-            f'<tspan fill="{theme["text"]}">@</tspan>'
-            f'<tspan fill="{theme["green"]}">{html.escape(h)}</tspan>'
-        )
-    else:
-        right_xml = f'<tspan fill="{theme["text"]}">{html.escape(right)}</tspan>'
+    if line.startswith("---"):
+        return f'<tspan fill="{theme["muted"]}">{html.escape(line)}</tspan>'
+    user, _, host = line.partition("@")
     return (
-        f'<tspan fill="{theme["arch"]}">{html.escape(left)}</tspan>'
-        f'<tspan>{html.escape(mid)}</tspan>'
-        f"{right_xml}"
+        f'<tspan fill="{theme["green"]}">{html.escape(user)}</tspan>'
+        f'<tspan fill="{theme["text"]}">@</tspan>'
+        f'<tspan fill="{theme["green"]}">{html.escape(host)}</tspan>'
     )
 
 
-def render_svg(mode: str) -> str:
+def render_shell(mode: str, uptime: str) -> tuple[str, int]:
     theme = THEMES[mode]
-    uptime = format_uptime(int(time.time()) - BOOT)
-    fetch_text = BLOCK.replace("{{UPTIME}}", uptime)
-    fetch_lines = fetch_text.rstrip("\n").split("\n")
-
+    fetch_lines = BLOCK.replace("{{UPTIME}}", uptime).splitlines()
     line_h = 18.0
     y = 28.0
     parts: list[str] = []
@@ -136,9 +131,10 @@ def render_svg(mode: str) -> str:
     parts.append(prompt_lines(theme, "fastfetch", y))
     y += 18 * 2 + 6
 
+    parts.append(render_portrait(mode))
     for line in fetch_lines:
         content = colorize_fastfetch_line(line, theme)
-        parts.append(f'<text x="18" y="{y:.1f}" class="mono">{content}</text>')
+        parts.append(f'<text x="362" y="{y:.1f}" class="mono">{content}</text>')
         y += line_h
 
     y += 10
@@ -156,16 +152,20 @@ def render_svg(mode: str) -> str:
     parts.append(prompt_lines(theme, "", y, show_cursor=True))
     y += 18 * 2 + 16
 
-    height = int(y)
-    width = 920
+    return "\n  ".join(parts), int(y)
 
-    body = "\n  ".join(parts)
+
+def render_svg(mode: str, uptime: str) -> str:
+    theme = THEMES[mode]
+    body, height = render_shell(mode, uptime)
+    width = 920
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">MikkoAbudo shell profile ({mode})</title>
-  <desc id="desc">Arch logo on Debian — shell session with a blinking cursor.</desc>
+  <desc id="desc">A color ASCII portrait of Klee from Genshin Impact beside a Debian shell profile.</desc>
   <style>
     .body {{ font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; font-size: 14px; font-variant-ligatures: none; }}
     .mono {{ font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; font-variant-ligatures: none; white-space: pre; }}
+    .klee {{ font: bold 6px "Liberation Mono", Consolas, monospace; white-space: pre; text-rendering: geometricPrecision; font-variant-ligatures: none; fill: currentColor; stroke: currentColor; stroke-width: 0.46px; }}
     .cursor {{ animation: blink 1.1s step-end infinite; }}
     @keyframes blink {{ 50% {{ opacity: 0; }} }}
     @media (prefers-reduced-motion: reduce) {{ .cursor {{ animation: none; }} }}
@@ -179,9 +179,10 @@ def render_svg(mode: str) -> str:
 def main() -> None:
     out = ROOT / "assets"
     out.mkdir(parents=True, exist_ok=True)
+    uptime = format_uptime(int(time.time()) - BOOT)
     for mode in ("light", "dark"):
         path = out / f"profile-{mode}.svg"
-        path.write_text(render_svg(mode), encoding="utf8")
+        path.write_text(render_svg(mode, uptime), encoding="utf8")
         print(f"wrote {path}")
 
 
