@@ -23,11 +23,15 @@ THEMES = {
         "cyan": "#0550ae",
         "red": "#cf222e",
         "klee": {
-            "r": "#cd807b",
-            "w": "#f6e1cf",
-            "b": "#896c70",
-            "y": "#e0b685",
-            "p": "#e59f94",
+            "r": "#e96555",
+            "m": "#704048",
+            "o": "#b7744c",
+            "y": "#ffda93",
+            "w": "#fff2db",
+            "s": "#ffe2cf",
+            "p": "#ff947c",
+            "k": "#594959",
+            "z": "#9d91a0",
         },
     },
     "dark": {
@@ -39,11 +43,15 @@ THEMES = {
         "cyan": "#79c0ff",
         "red": "#f85149",
         "klee": {
-            "r": "#b36868",
-            "w": "#cfb7a3",
-            "b": "#563944",
-            "y": "#b69671",
-            "p": "#d78b83",
+            "r": "#ee7261",
+            "m": "#733d42",
+            "o": "#bc7a4d",
+            "y": "#ffdd9d",
+            "w": "#fff4de",
+            "s": "#ffe4d2",
+            "p": "#ff9982",
+            "k": "#584e62",
+            "z": "#9e95a9",
         },
     },
 }
@@ -96,17 +104,17 @@ def prompt_lines(theme: dict, command: str, y: float, show_cursor: bool = False)
 
 def render_portrait(theme: dict) -> str:
     """Place runs of terminal blocks on a square grid so font widths cannot shift the face."""
-    size = 8
+    size = 6
     palette = theme["klee"]
     blocks = []
     for row, line in enumerate(PORTRAIT):
-        x = 40
+        x = 45
         for symbol, run in groupby(line):
             count = len(list(run))
             width = count * size
             if symbol != " ":
                 blocks.append(
-                    f'<text x="{x}" y="{117 + row * size}" fill="{palette[symbol]}" '
+                    f'<text x="{x}" y="{103 + row * size}" fill="{palette[symbol]}" '
                     f'textLength="{width}" lengthAdjust="spacingAndGlyphs">{"█" * count}</text>'
                 )
             x += width
@@ -170,7 +178,7 @@ def render_svg(mode: str, uptime: str) -> str:
     width = 920
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">
   <title id="title">MikkoAbudo shell profile ({mode})</title>
-  <desc id="desc">A tiny Klee in terminal block art beside a Debian shell profile.</desc>
+  <desc id="desc">Klee rests her cheek on her sleeve, eyes closed and one hand on the keyboard, beside a Debian shell profile.</desc>
   <style>
     .body {{ font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; font-size: 14px; font-variant-ligatures: none; }}
     .mono {{ font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; font-variant-ligatures: none; white-space: pre; }}

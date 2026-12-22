@@ -1,29 +1,43 @@
-                wwww
-            w  wwww
-           ww wwwrrrrr
-           bbbbbrrrrrrrr
-          bbwbbwbrrrrrrrrr
-         rbbbwbbbrrrrrrrrrr
-        rrrbwbbwbrrrrrryyryyr
-       rrrrrbbbbrrrrrrryyryyrr
-       rrrrryyyyyybbbbrrrrrrrr
-      rrryyyyyyyyyybbbbyyryyrrr
-   w  ryyyyyyyyyyyyybbbyyryyrrrr
-    wwyyyyywwwwwyyyyyybbbbbrrrrr
-    wwwyywwwwwwwwyyyyyyyyyrrrrrr
-   yyyyybbbbwwwwwwyywyyyyyyrrrrrr
- yyyyyywwrrbbwwwwwwwwwyyyyyrrrrrr
-yyyyyywwwwwwwwwwwwwwwyyyyyyyrrrrr
-yy yyywppwwwwwwbbbwwwyyyyyyyyrrrr y
-   yyywwwwwwwwwwrrbbyyyyyyyyyyrr yy
-  yyyywwwwbbwwwwwwwbyyyyyyyrryyyyy
-  yyy  wwwwwwwwwppyyyyyyyyrrrrrrr
-       rwwwwwwwwwwyyyyyyyyrrrrrr
-    rrrbrwwwwwwwwyyyyyyyyrrrrrr
-  rrrrwwrbwwwwwyyyyyyyyyrrrrrr
- rrrrwwwwrrryyyyyyyyywwrrrrrr
-rrrrrbbbrrrrryyyyyyywwwrrrr
-rrrrrrrrrrryyyyyyyyy ww
-rrrrrrrrrrryyyy yyyy  w
-rrrrrrrrrrrrr  yyyy
-rrrrrrrrrrrr    yyy
+                                        mm
+                                       mwwm
+                                       mwwwm
+                                       mwwwm
+                                       mwwwwm
+                    mmmmmmmm          mwwwwwm
+                 mmmrrrrrrrrmmm       mwwwwwm
+               mmrrrrrrrrrrrrrrmm    mwwwwwwm
+             mmrrrrryyyyyrrrrrrrrm   mwwwwwm
+            mrrrrryyyrrryyyrrrrrrrmmmwwwwwm
+           mrrrryyrrrrrrrryyrrrmmmmrmwwwwmm
+           mrrryyrrrrrrrrrryrrmmwwmmrmwwwwwm
+          mrrrrrrrrmmmrrrrrrrmmmwwmmmwwwwwwm
+         mrrrrmmmmmmmmmmrrrrrmwwmmwwmwwwwwm
+         mrrrmmmmmmmmmmmmmmmmmwwmmwwmwwwmm
+         mrrmmmmmmmmmmmmmmmmmmmmwwmmmwwmm
+     mm  mmmmmmmmmmmmmmmmmmmmmmmwwmmmwmrm
+   myyyymmmmmooyyyymmmmmmmmmmmmmmmmrrrrrrm
+  myyyyyyyyyyyoyyyyyyommmmmmmmmmmmmrrrrrrm
+ myyym mmmyoyyoyyyyyyoyymmmmmmmmmrrrrrrrrrm
+ myym    moyyyoyyyyyyoyyyyommmmmmmmrrrrrrrm
+ yyyy   moyyyyooyyyyyyoyyyoyyyyymmmmmrrrrrm
+myyy    myyyyyooyyyyyyoosyyoyyyyyyymmmrrrrm
+myym   myyyyyossoyyyyyoossoyyyyyyyyymmmrrmm
+ myy  myyyyyyosssoyyyyosssssoyyyyyyyymmmrm
+  mymmyyyyyyossssooyyyossssssoyyyyyyyymmm
+     myyyyyyosssssoyyyosmmmsssoyyyyyyymm
+     myyyyyyosmmmsssoyosssssssoyyyymmmmmmm
+    myyyyyyosssssssssoosssssssmyyyymsssssm
+    mymyyyyosssssssssssmmmsssooyyymssppsm
+    mmmmyyyosssssssssssssmmmmooyyymppssmmm
+      myyyyossssmmsssssspspsoyyyymopssmyyym
+    mmmyyyyosmmmmsssssspspsooyyyymmsmmyyyyymm
+   mrrrmmmyymssssssssmmssssooyyrrrmmmmmyyyyym
+  mrrmmmrryymsspspssmppmmmmmrrrryyrrrmyyyyyyy
+  mrwwwwmmyymssssssssmmrrrrrrrrryyrrrmmyyyymm
+  mwmmmmwwmmysssssmmrrrrrrryrryyrryyrrrmyyymm
+  mmwsssmmyyymsmmrrrrrrrrrrryryyrryyrrrmyyym
+  mssssssmmmymrrrrrrrrrrrrrryrrryyrrrmmyymy
+ kkmssmsmsmkkrrrrmrrrrrrrrrryrrryyrrrmyymmm
+ zzmsmsmsmzzkrrrmrrrrrrrrrrryrrrrrrrmmmmm
+kzzkmmsmsmkkmmrrmmmmmmmmrrrryrrrmmmmm
+kkkkkkkkkkk
