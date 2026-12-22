@@ -14,6 +14,6 @@
      :osssssss/        osssso+++.      Memory: 62.66 GiB / 220.26 GiB (28%)
     /ossssssss/        +ssssooo/-      Disk (/): 464.52 GiB / 1.70 TiB (27%) - ext4
   `/ossssso+/:-        -:/+osssso+-    Locale: zh_CN.UTF-8
- `+sso+:-`                 `.-/+oso:
-`++:.                           `-/+/
-.`                                 `/
+ `+sso+:-`                 `.-/+oso:   Potential: Frontier Code, Performance Optimization
+`++:.                           `-/+/  Interests: Distributed Systems, Networking, Developer Tools
+.`                                 `/  Game Dev: Minecraft Servers, Minigames, Anti-Cheat
